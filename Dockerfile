@@ -1,13 +1,18 @@
-FROM node:16-alpine
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
 
-RUN mkdir -p /usr/src/app
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=build /app/package.json /app/package-lock.json ./
+RUN npm ci --omit=dev
+COPY --from=build /app/.next ./.next
+COPY --from=build /app/public ./public
 
-WORKDIR /usr/src/app
-COPY package.json /usr/src/app/
-
-RUN npm install
-
-COPY . /usr/src/app
-
-EXPOSE 3000
-CMD ["npm","run","deploy"]
+EXPOSE 3333
+CMD ["npm", "start"]

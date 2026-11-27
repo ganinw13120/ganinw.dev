@@ -1,36 +1,40 @@
 import Head from 'next/head'
-import Title from '../components/index/title'
-import Resume from '../components/index/resume'
-import Navbar from '../components/navbar'
-import Contact from '../components/index/contact'
-import 'tailwindcss/tailwind.css'
-import React, { useState, useEffect } from "react";
-import Projects from '../components/index/projects'
+import Nav from '../components/Nav'
+import Hero from '../components/Hero'
+import Intro from '../components/Intro'
+import Skills from '../components/Skills'
+import Experience from '../components/Experience'
+import Projects from '../components/Projects'
+import Recognition from '../components/Recognition'
+import About from '../components/About'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer'
+import { profile } from '../data/profile'
+
 export default function Home() {
-
-  const [offsetY, setOffsetY] = useState(0);
-  const handleScroll = () => {
-    setOffsetY(window.pageYOffset)
-  };
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const description = `${profile.name} — ${profile.summary}`
   return (
     <>
       <Head>
-        <title>Gan Mongklakorn</title>
-        <link rel="icon" href="/favicon.ico" />
+        <title>{`${profile.name} — ${profile.role}`}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={profile.name} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content="/gan.jpg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <div className='h-auto bg-white'>
-        <Navbar offsetY={offsetY} />
-        <Title offsetY={offsetY} />
-        <Resume offsetY={offsetY} />
-        <Projects offsetY={offsetY} />
-        <Contact offsetY={offsetY} />
-      </div>
+      <Nav />
+      <main>
+        <Hero />
+        <Intro />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Recognition />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
     </>
   )
 }
