@@ -61,8 +61,7 @@ export const experience = [
     ],
   },
   {
-    role: 'Senior Software Engineer',
-  tagline: 'Focused on software architecture and the engineering process behind it.',
+    role: 'Software Engineer',
     company: 'Wisesight',
     period: 'Jan 2023 — May 2024',
     points: [
