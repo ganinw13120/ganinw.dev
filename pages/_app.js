@@ -1,12 +1,17 @@
+import { Rethink_Sans } from 'next/font/google'
 import '../styles/globals.css'
-import { RecoilRoot } from 'recoil'
 
-function MyApp({ Component, pageProps }) {
+const sans = Rethink_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+})
+
+export default function App({ Component, pageProps }) {
   return (
-    <RecoilRoot>
-        <Component {...pageProps} />
-    </RecoilRoot>
+    <div className={`${sans.variable} app`}>
+      <Component {...pageProps} />
+    </div>
   )
 }
-
-export default MyApp
