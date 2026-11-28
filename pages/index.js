@@ -1,36 +1,41 @@
 import Head from 'next/head'
-import Title from '../components/index/title'
-import Resume from '../components/index/resume'
-import Navbar from '../components/navbar'
-import Contact from '../components/index/contact'
-import 'tailwindcss/tailwind.css'
-import React, { useState, useEffect } from "react";
-import Projects from '../components/index/projects'
+import Nav from '../components/Nav'
+import Hero from '../components/Hero'
+import ToolBand from '../components/ToolBand'
+import Focus from '../components/Focus'
+import Stats from '../components/Stats'
+import Experience from '../components/Experience'
+import Projects from '../components/Projects'
+import Awards from '../components/Awards'
+import Background from '../components/Background'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer'
+import { profile } from '../data/profile'
+
 export default function Home() {
-
-  const [offsetY, setOffsetY] = useState(0);
-  const handleScroll = () => {
-    setOffsetY(window.pageYOffset)
-  };
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <>
       <Head>
-        <title>Gan Mongklakorn</title>
-        <link rel="icon" href="/favicon.ico" />
+        <title>{`${profile.name} | ${profile.role}`}</title>
+        <meta name="description" content={profile.summary} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <div className='h-auto bg-white'>
-        <Navbar offsetY={offsetY} />
-        <Title offsetY={offsetY} />
-        <Resume offsetY={offsetY} />
-        <Projects offsetY={offsetY} />
-        <Contact offsetY={offsetY} />
-      </div>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <ToolBand />
+        <Focus />
+        <Stats />
+        <Experience />
+        <Projects />
+        <Awards />
+        <Background />
+        <Contact />
+      </main>
+      <Footer />
     </>
   )
 }

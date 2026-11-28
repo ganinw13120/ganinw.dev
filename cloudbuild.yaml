@@ -16,6 +16,8 @@ steps:
         'asia-east1',
         '--platform', 
         'managed', 
+        '--port',
+        '3333',
         '--quiet']
 images:
   - gcr.io/$PROJECT_ID/$TRIGGER_NAME
