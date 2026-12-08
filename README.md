@@ -1,34 +1,57 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ganinw.dev
 
-## Getting Started
+Personal portfolio and resume of Gan Mongklakorn: a single-page Next.js site.
 
-First, run the development server:
+## Design: the options we tried and the one we picked
+
+The redesign was explored as five versions, each on its own branch and each modeled on the
+style of a reference site (layout, type, colour and motion only; all content, images and
+wording are Gan's own).
+
+| Branch | Reference | Look |
+|---|---|---|
+| `redesign` | [undplus.com](https://www.undplus.com/) | Bold black, white, yellow and lavender; big "GAN", spinning shapes, ticker strips |
+| `redesign-2` | [vanderhotel.com](https://www.vanderhotel.com/) | Warm off-white and bronze, script accents, hand-drawn oval buttons, numbered sections |
+| `redesign-3` | [hutstuf.com](https://hutstuf.com/) | Full-screen photo hero, cream and brown, full-screen menu, project carousel |
+| **`redesign-4` (picked)** | [nory.ai](https://www.nory.ai/) | Dark purple, lilac, lime and cream; rounded overlapping panels, two-part project cards |
+| `redesign-5` | [abroadsocial.com](https://abroadsocial.com/) | Cream with electric blue, extra-wide headings, frosted card over a photo hero |
+
+**Picked: `redesign-4`, based on nory.ai.** Two sections borrow their layout from
+`redesign-5` (abroadsocial.com), restyled to fit: the awards and education lists, and the
+centred contact block.
+
+The other branches are kept on GitHub for reference.
+
+## Page structure
+
+1. Hero: name, rotating focus phrases, current role
+2. Languages and tools strip (logos from [Simple Icons](https://simpleicons.org/), CC0)
+3. Focus: "Architecture first, process always"
+4. Experience (every job always expanded)
+5. Awards, competitions and education
+6. Side projects
+7. Contact
+8. Footer
+
+## Editing content
+
+Everything shown on the page (experience, projects, skills, awards, contact) lives in
+[`data/profile.js`](data/profile.js). Edit that file; no JSX changes are needed.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
+npm install
+npm run dev     # http://localhost:3333
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- `pages/index.js`: composes the sections
+- `components/`: one file per section
+- `styles/globals.css`: all styling (design tokens at the top)
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Deploy
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`cloudbuild.yaml` builds the `Dockerfile` and deploys it to Cloud Run (`asia-east1`, port 3333).

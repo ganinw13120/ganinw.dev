@@ -1,12 +1,14 @@
+import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google'
 import '../styles/globals.css'
-import { RecoilRoot } from 'recoil'
 
-function MyApp({ Component, pageProps }) {
+// Heavy display grotesk for headings; a calm, neutral grotesk for body copy.
+const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['500', '700', '800'], variable: '--font-display' })
+const body = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' })
+
+export default function App({ Component, pageProps }) {
   return (
-    <RecoilRoot>
-        <Component {...pageProps} />
-    </RecoilRoot>
+    <div className={`${display.variable} ${body.variable} app`}>
+      <Component {...pageProps} />
+    </div>
   )
 }
-
-export default MyApp
