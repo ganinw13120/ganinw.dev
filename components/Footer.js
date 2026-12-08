@@ -6,9 +6,6 @@ export default function Footer() {
     <footer className="footer">
       <h2 className="sr-only">Footer</h2>
       <div className="footer__top">
-        <a href="#top" className="wordmark wordmark--lg" aria-label="Back to top">
-          gan<span>.</span>
-        </a>
         <div className="footer__cols">
           <div>
             <h3>On this page</h3>
@@ -23,7 +20,7 @@ export default function Footer() {
             <h3>Elsewhere</h3>
             <ul>
               <li><a href={profile.github.url} target="_blank" rel="noreferrer">GitHub</a></li>
-              <li><a href={profile.blogUrl} target="_blank" rel="noreferrer">Notes &amp; blog</a></li>
+              <li><a href={profile.blogUrl} target="_blank" rel="noreferrer">Blog</a></li>
               <li><a href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume (PDF)</a></li>
             </ul>
           </div>
@@ -42,9 +39,6 @@ export default function Footer() {
         </p>
         <p>{profile.role}</p>
       </div>
-      <p className="footer__giant" aria-hidden="true">
-        gan mongklakorn
-      </p>
     </footer>
   )
 }

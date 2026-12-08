@@ -76,7 +76,7 @@ export default function Hero() {
             Get in touch <ArrowCircle />
           </a>
           <a className="btn btn--ghost" href={profile.blogUrl} target="_blank" rel="noreferrer">
-            Read my notes <BookIcon />
+            Read my blogs <BookIcon />
           </a>
         </div>
       </div>

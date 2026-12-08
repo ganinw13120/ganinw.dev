@@ -5,8 +5,8 @@ import { DownloadIcon } from './Icons'
 const links = [
   { href: '#focus', label: 'Focus' },
   { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
   { href: '#awards', label: 'Awards' },
+  { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -31,9 +31,6 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''}`}>
       <div className="nav__inner">
-        <a href="#top" className="wordmark" aria-label={`${profile.name}, back to top`}>
-          gan<span>.</span>
-        </a>
         <nav aria-label="Primary" className="nav__links" id="nav-links">
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>

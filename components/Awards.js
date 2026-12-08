@@ -1,44 +1,44 @@
-import { awards } from '../data/profile'
+import Reveal from './Reveal'
+import { awards, education } from '../data/profile'
 
-const tones = ['#b0b0fe', '#d3fd74', '#ff8a3d']
-
-const Trophy = ({ bg }) => (
-  <svg viewBox="0 0 48 48" aria-hidden="true" className="award__badge">
-    <rect width="48" height="48" rx="8" fill={bg} />
-    <path
-      d="M17 13h14v6a7 7 0 0 1-14 0v-6Zm0 3h-4a4 4 0 0 0 4 5m14-5h4a4 4 0 0 1-4 5M24 26v5m-5 4h10l-1-4h-8l-1 4Z"
-      fill="none"
-      stroke="#16021c"
-      strokeWidth="2"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-    />
-  </svg>
-)
-
-// A bordered strip of awards, modelled on a news ticker, but static so every item stays readable.
+// Two columns of hairline lists: competitions on the left, education on the right.
 export default function Awards() {
   return (
-    <section className="awards" id="awards" aria-labelledby="awards-title">
-      <h2 id="awards-title" className="awards__label">
-        Hackathons &amp; awards
-      </h2>
-      <ul className="awards__list">
-        {awards.map((a, i) => (
-          <li key={a.title} className="award">
-            <Trophy bg={tones[i % tones.length]} />
-            <div>
-              <p className="award__title">
-                {a.title}
-                {a.note && <span className="award__note">{a.note}</span>}
-              </p>
-              <p className="award__detail">
-                {a.detail} · <span>{a.role}</span>
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <section className="recog" id="awards" aria-labelledby="awards-title">
+      <div className="recog__grid">
+        <Reveal>
+          <span className="pill pill--dark">Recognition</span>
+          <h2 id="awards-title" className="h-xl recog__title">
+            Awards <span className="accent">&amp; competitions.</span>
+          </h2>
+          <ul className="recog__list">
+            {awards.map((a) => (
+              <li key={a.title}>
+                <h3>
+                  {a.title}
+                  {a.note && <span className="recog__note">{a.note}</span>}
+                </h3>
+                <p>
+                  <span className="recog__role">{a.role}</span>
+                  {a.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={120}>
+          <span className="pill pill--dark">Background</span>
+          <h2 className="h-xl recog__title">Education</h2>
+          <ul className="recog__list">
+            {education.map((e) => (
+              <li key={e.title}>
+                <h3>{e.title}</h3>
+                <p>{e.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
     </section>
   )
 }

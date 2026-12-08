@@ -47,7 +47,14 @@ export const experience = [
     role: 'Senior Software Engineer',
     company: 'Wisesight',
     period: 'Oct 2026 — Present',
-    points: [],
+    points: [
+      "Serve as the team's technical lead, setting technical direction: system architecture, core design decisions, and technology selection across the team's scope.",
+      "Design and build the product's RAG (retrieval-augmented generation) agent pipeline with the team.",
+      'Manage technical debt by identifying bottlenecks, outdated tooling, and architectural gaps, and planning how to pay them down.',
+      'Break product requirements down into technical tasks, estimates, and realistic delivery plans.',
+      'Facilitate Scrum events and the team process: sprint planning, daily scrums, sprint reviews, and retrospectives, keeping each within its timebox.',
+      'Work closely with product managers, designers, QA, and other leads to align technical trade-offs with business goals.',
+    ],
   },
   {
     role: 'Consultant Developer',
