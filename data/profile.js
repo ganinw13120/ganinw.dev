@@ -116,24 +116,6 @@ export const projects = [
     description:
       'Every condominium in Thailand on an interactive map, with a price heatmap, budget filters, and historical price graphs.',
   },
-  {
-    title: 'Cooking Social',
-    subtitle: 'Social media for cooking',
-    tags: ['Microservices', 'Social'],
-    url: null,
-    image: { src: '/social.png', width: 997, height: 791 },
-    description:
-      'A social platform dedicated to cooking content, built as practice for a microservice architecture.',
-  },
-  {
-    title: 'Scalable Chat',
-    subtitle: 'Real-time chat application',
-    tags: ['WebSocket', 'Pub/Sub'],
-    url: 'https://chat.ganinw.dev',
-    image: { src: '/chat.png', width: 1089, height: 634 },
-    description:
-      'A real-time chat built to scale horizontally, using WebSockets and a pub/sub architecture.',
-  },
 ]
 
 export const awards = [
